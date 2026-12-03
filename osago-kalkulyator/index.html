@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSAGO kalkulyatori 2026</title>
+<meta name="description" content="OSAGO narxini 2026-yil rasmiy tariflari bo‘yicha hisoblang. Калькулятор ОСАГО Узбекистан 2026. OSAGO calculator Uzbekistan.">
+<meta property="og:title" content="OSAGO kalkulyatori 2026">
+<meta property="og:description" content="Majburiy avtosug‘urta narxini 10 soniyada bilib oling.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://osago-kalkulyator.pages.dev/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Google AdSense: tasdiqlangandan keyin shu yerga adsbygoogle.js skriptini qo‘ying -->
+<style>
+/* VOICE everyday money tool: clear, trustworthy, local, a little playful
+   IDEA a road-sign blue OSAGO polis slip, with the chosen vehicle driving along a Tashkent road
+   PICTURE live road scene (day sun / night moon) where the selected vehicle drives; beside it the policy slip with a counting price and coefficient bars
+   COLOUR road-sign blue field, white paper, asphalt ink, road-marking yellow accent; night = deep navy sky
+   TYPE Barlow Condensed (plate/sign lettering) + Inter
+   LAYOUT laptop: blue band with scene, then inputs left / slip right; phone: title, scene, slip, inputs, sticky price bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1520);--ink:light-dark(#0f1a22,#e6eef4);--mut:light-dark(#52606b,#9cb0bd);--blue:light-dark(#0057a8,#0d3c6e);--acc:light-dark(#0057a8,#6db3f2);--blue2:light-dark(#e7f0fa,#11283d);--yel:#ffc61a;--line:light-dark(#d5dde4,#233a4e);--card:light-dark(#ffffff,#0f2232);--sky1:light-dark(#7cc4f5,#06101c);--sky2:light-dark(#d8efff,#173252);--hill:light-dark(#8fc6e8,#1a3a5c);--city:light-dark(#5c9fd0,#10263d);--road:light-dark(#3a4650,#1c262f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;transition:background .3s,color .3s}
+a{color:var(--acc)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:10;background:var(--blue);color:#fff;padding:10px max(5vw,16px);border-bottom:1px solid rgba(255,255,255,.12)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 22px/1 "Barlow Condensed",sans-serif;color:#fff;text-decoration:none}
+.brand svg{flex:none}
+.tools{display:flex;gap:8px;align-items:center}
+.langs{display:flex;background:rgba(255,255,255,.12);border-radius:10px;padding:3px}
+.langs button,.theme{min-height:38px;min-width:44px;border:0;border-radius:8px;background:transparent;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.langs button[aria-pressed=true]{background:#fff;color:#0d3c6e}
+.theme{background:rgba(255,255,255,.12);display:grid;place-items:center;width:44px;height:44px;border-radius:10px}
+.langs button:focus-visible,.theme:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.top{background:var(--blue);color:#fff;padding-bottom:0;transition:background .3s}
+.top .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+.top h1{font:700 clamp(34px,5vw,54px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 10px;text-wrap:balance}
+.top p{margin:0;max-width:62ch;color:#d9e8f7}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chips>span{background:rgba(255,255,255,.14);border-radius:99px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.chips b{color:var(--yel)}
+.scene{position:relative;height:clamp(170px,22vw,240px);margin-top:22px;border-radius:16px 16px 0 0;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dash{animation:dash 1.1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-80}}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.veh{transition:opacity .35s,transform .45s cubic-bezier(.3,1.5,.5,1)}
+.veh.off{opacity:0;transform:translateX(-60px)}
+.ride{animation:ride .9s ease-in-out infinite alternate}
+@keyframes ride{to{transform:translateY(-2px)}}
+.hop{animation:hop .45s ease}
+@keyframes hop{40%{transform:translateY(-14px)}}
+.cloud{animation:drift 40s linear infinite}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(1400px)}}
+.sun,.moon,.stars{transition:opacity .5s}
+.main{padding-top:clamp(24px,3vw,40px)}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.4vw,28px);transition:background .3s,border-color .3s}
+.panel h2{font:600 15px/1.3 Inter,sans-serif;color:var(--mut);margin:0 0 14px}
+.q{margin:0 0 20px;border:0;padding:0}
+.q legend{font-weight:600;margin-bottom:8px;padding:0}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.seg label{position:relative;display:flex;align-items:center;gap:10px;min-height:50px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-size:15px;line-height:1.25;background:var(--bg);transition:border-color .15s,background .15s,transform .12s}
+.seg label:hover{border-color:var(--acc)}
+.seg label:active{transform:scale(.97)}
+.seg label small{display:block;color:var(--mut);font-size:13px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){border-color:var(--acc);background:var(--blue2);box-shadow:inset 0 0 0 1px var(--acc)}
+.seg label:has(input:checked) span{font-weight:600}
+.seg label:has(input:focus-visible){outline:3px solid var(--yel);outline-offset:2px}
+.seg .ic{flex:none;width:34px;height:22px;color:var(--acc)}
+.chk{display:flex;gap:10px;align-items:flex-start;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue);flex:none}
+.chk small{display:block;color:var(--mut);font-size:13px}
+.chk:has(input:disabled){opacity:.45;cursor:not-allowed}
+.slip{position:sticky;top:76px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:background .3s,border-color .3s}
+.slip .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-bottom:2px dashed var(--line);flex-wrap:wrap}
+.slip .hd b{font:700 20px/1 "Barlow Condensed",sans-serif}
+.plate{display:inline-flex;align-items:stretch;border:2px solid #111;border-radius:6px;background:#fff;color:#111;font:700 22px/1 "Barlow Condensed",sans-serif;overflow:hidden;white-space:nowrap}
+.plate .reg{padding:6px 8px;border-right:2px solid #111}
+.plate .num{padding:6px 10px}
+.plate .flag{display:grid;grid-template-rows:1fr 1fr 1fr;width:22px;margin:4px 6px 4px 0;border:1px solid #bbb}
+.plate .flag i:nth-child(1){background:#0099b5}
+.plate .flag i:nth-child(2){background:#fff}
+.plate .flag i:nth-child(3){background:#1eb53a}
+.price{padding:22px 22px 6px}
+.price .lbl{color:var(--mut);font-size:14px}
+.price .val{font:700 clamp(48px,7vw,74px)/1 "Barlow Condensed",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price .val small{font-size:.42em;margin-left:6px;color:var(--mut)}
+.price .old{color:var(--mut);font-size:14px;min-height:22px}
+.price .old s{white-space:nowrap}
+.rows{padding:8px 22px 18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:center}
+.row:last-child{border:0}
+.row .k{font-size:15px}
+.row .k small{display:block;color:var(--mut);font-size:13px}
+.row .v{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--blue2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:3px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.row.hi .bar i{background:var(--yel)}
+.note{margin:0;padding:14px 22px;background:var(--blue2);font-size:14px}
+.note.cap{background:color-mix(in srgb,var(--yel) 30%,var(--card))}
+.actions{display:flex;gap:10px;flex-wrap:wrap;padding:16px 22px 22px}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.mbar{display:none}
+h2.sec{font:700 clamp(28px,3.4vw,40px)/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--mut);max-width:70ch;margin:0 0 22px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.cover{display:grid;gap:14px}
+.cv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.cv .bar{height:30px;border-radius:7px}
+.cv .bar i.y{background:var(--yel)}
+.cv b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.alt{background:var(--blue2);transition:background .3s}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr{transition:background .15s}
+tbody tr:hover,tbody tr.cur{background:color-mix(in srgb,var(--yel) 22%,transparent)}
+.cos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.co{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card);display:flex;flex-direction:column;gap:8px;transition:transform .2s,border-color .2s,background .3s}
+.co:hover{transform:translateY(-3px);border-color:var(--acc)}
+.co h3{margin:0;font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.co p{margin:0;font-size:15px}
+.co .src{color:var(--mut);font-size:13px;margin-top:auto}
+.small{color:var(--mut);font-size:13px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details p{margin:8px 0 0;max-width:72ch}
+footer{background:#0b141c;color:#c7d3dc;font-size:14px}
+footer a{color:#9fd0ff}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.grid,.two{grid-template-columns:minmax(0,1fr)}.slip{position:static;order:-1}.top .head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--blue);color:#fff;transform:translateY(110%);transition:transform .25s}.mbar.on{transform:none}.mbar b{font:700 28px/1 "Barlow Condensed",sans-serif;white-space:nowrap}body{padding-bottom:64px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.seg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.seg .ic{display:none}.brand span{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 7v8c0 7-5 11-12 13C8 26 3 22 3 15V7z" fill="#ffc61a"/><path d="m10 15 3.5 3.5L20 11" stroke="#0d3c6e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="brand"></span></a>
+    <div class="tools">
+      <div class="langs" role="group" aria-label="Til / Язык / Language">
+        <button type="button" data-l="uz">UZ</button><button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button>
+      </div>
+      <button type="button" class="theme" id="theme" aria-label="Theme"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" id="th-ic"></svg></button>
+    </div>
+  </div>
+</nav>
+
+<header class="band top">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1 data-i="title"></h1>
+        <p data-i="sub"></p>
+      </div>
+    </div>
+    <div class="chips"><span><span data-i="chip1"></span> <b>80 <span data-i="mln"></span></b></span><span data-i="chip2"></span><span data-i="chip3"></span></div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+          <g id="cl"><ellipse cx="0" cy="0" rx="38" ry="12"/><ellipse cx="18" cy="-8" rx="22" ry="12"/><ellipse cx="-16" cy="-5" rx="18" ry="9"/></g>
+        </defs>
+        <rect width="1200" height="240" fill="url(#sky)"/>
+        <g class="stars" id="stars" fill="#fff"></g>
+        <g class="sun" id="sun"><circle cx="1020" cy="62" r="46" fill="#ffd54a" opacity=".25"/><circle cx="1020" cy="62" r="30" fill="#ffd54a"/></g>
+        <g class="moon" id="moon"><circle cx="1020" cy="62" r="26" fill="#f2f5ff"/><circle cx="1032" cy="54" r="24" style="fill:var(--sky1)"/></g>
+        <g fill="#fff" opacity=".7"><use href="#cl" class="cloud" x="100" y="50"/><use href="#cl" class="cloud" x="-500" y="80" style="animation-duration:60s"/></g>
+        <path d="M0 160 Q150 110 300 150 T620 140 T900 150 T1200 135 V240 H0Z" style="fill:var(--hill)"/>
+        <g id="city" style="fill:var(--city)"></g>
+        <rect y="168" width="1200" height="72" style="fill:var(--road)"/>
+        <rect y="166" width="1200" height="4" fill="#9aa6af" opacity=".6"/>
+        <line class="dash" x1="0" y1="206" x2="1200" y2="206" stroke="#ffc61a" stroke-width="5" stroke-dasharray="44 36"/>
+        <g transform="translate(470 0)"><g id="vehs">
+          <g class="veh" data-v="car"><g class="ride">
+            <ellipse cx="110" cy="196" rx="100" ry="7" fill="#000" opacity=".25"/>
+            <path d="M14 168 Q14 146 40 142 L74 140 Q96 112 128 112 L160 112 Q186 114 200 140 Q222 144 226 160 L226 176 Q226 182 220 182 L20 182 Q14 182 14 176Z" fill="#e8402a"/>
+            <path d="M84 140 Q100 120 126 120 L138 120 L138 140Z M146 120 L160 120 Q178 122 188 140 L146 140Z" fill="#cfe9fb"/>
+            <path d="M14 162 H226" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+            <rect x="214" y="150" width="12" height="7" rx="2" fill="#ffe27a"/>
+            <g class="wheel"><circle cx="60" cy="182" r="18" fill="#1b1f23"/><circle cx="60" cy="182" r="8" fill="#b9c2c9"/><rect x="58" y="166" width="4" height="32" fill="#1b1f23"/></g>
+            <g class="wheel"><circle cx="182" cy="182" r="18" fill="#1b1f23"/><circle cx="182" cy="182" r="8" fill="#b9c2c9"/><rect x="180" y="166" width="4" height="32" fill="#1b1f23"/></g>
+          </g></g>
+          <g class="veh off" data-v="truck"><g class="ride">
+            <ellipse cx="120" cy="196" rx="120" ry="7" fill="#000" opacity=".25"/>
+            <rect x="4" y="96" width="160" height="80" rx="4" fill="#f2f4f6" stroke="#9aa6af" stroke-width="2"/>
+            <path d="M24 114h120M24 134h120M24 154h120" stroke="#cfd6dc" stroke-width="3"/>
+            <path d="M168 120 L210 120 Q226 124 236 148 L236 176 L168 176Z" fill="#0d66c2"/>
+            <path d="M178 128 L206 128 Q216 132 222 148 L178 148Z" fill="#cfe9fb"/>
+            <g class="wheel"><circle cx="48" cy="182" r="17" fill="#1b1f23"/><circle cx="48" cy="182" r="7" fill="#b9c2c9"/><rect x="46" y="167" width="4" height="30" fill="#1b1f23"/></g>
+            <g class="wheel"><circle cx="200" cy="182" r="17" fill="#1b1f23"/><circle cx="200" cy="182" r="7" fill="#b9c2c9"/><rect x="198" y="167" width="4" height="30" fill="#1b1f23"/></g>
+          </g></g>
+          <g class="veh off" data-v="bus"><g class="ride">
+            <ellipse cx="130" cy="196" rx="130" ry="7" fill="#000" opacity=".25"/>
+            <rect x="4" y="96" width="256" height="82" rx="14" fill="#ffc61a"/>
+            <g fill="#cfe9fb"><rect x="22" y="110" width="34" height="30" rx="4"/><rect x="66" y="110" width="34" height="30" rx="4"/><rect x="110" y="110" width="34" height="30" rx="4"/><rect x="154" y="110" width="34" height="30" rx="4"/><path d="M200 110 H240 Q254 112 256 140 H200Z"/></g>
+            <rect x="4" y="150" width="256" height="6" fill="#0d66c2"/>
+            <g class="wheel"><circle cx="54" cy="182" r="17" fill="#1b1f23"/><circle cx="54" cy="182" r="7" fill="#b9c2c9"/><rect x="52" y="167" width="4" height="30" fill="#1b1f23"/></g>
+            <g class="wheel"><circle cx="212" cy="182" r="17" fill="#1b1f23"/><circle cx="212" cy="182" r="7" fill="#b9c2c9"/><rect x="210" y="167" width="4" height="30" fill="#1b1f23"/></g>
+          </g></g>
+          <g class="veh off" data-v="moto"><g class="ride">
+            <ellipse cx="80" cy="196" rx="70" ry="6" fill="#000" opacity=".25"/>
+            <path d="M40 182 L70 150 L118 150 L136 182" stroke="#2d3740" stroke-width="7" fill="none" stroke-linejoin="round"/>
+            <path d="M62 150 Q70 134 96 134 L124 136 Q132 142 124 150Z" fill="#1eb53a"/>
+            <path d="M118 150 L128 120 L140 118" stroke="#2d3740" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <circle cx="92" cy="106" r="12" fill="#e8402a"/><path d="M86 118 L82 146 L104 146 L110 128Z" fill="#0d66c2"/>
+            <g class="wheel"><circle cx="40" cy="182" r="17" fill="none" stroke="#1b1f23" stroke-width="7"/><path d="M40 168v28M26 182h28" stroke="#b9c2c9" stroke-width="2"/></g>
+            <g class="wheel"><circle cx="138" cy="182" r="17" fill="none" stroke="#1b1f23" stroke-width="7"/><path d="M138 168v28M124 182h28" stroke="#b9c2c9" stroke-width="2"/></g>
+          </g></g>
+        </g></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band main">
+  <div class="wrap grid">
+    <form class="panel" id="f" autocomplete="off">
+      <h2 data-i="formH"></h2>
+      <fieldset class="q"><legend data-i="lgType"></legend><div class="seg" id="g-type"></div></fieldset>
+      <fieldset class="q"><legend data-i="lgReg"></legend><div class="seg" id="g-reg"></div></fieldset>
+      <fieldset class="q"><legend data-i="lgDrv"></legend><div class="seg" id="g-drv"></div></fieldset>
+      <fieldset class="q"><legend data-i="lgPer"></legend><div class="seg" id="g-per"></div></fieldset>
+      <fieldset class="q"><legend data-i="lgAcc"></legend><div class="seg" id="g-acc"></div></fieldset>
+      <label class="chk"><input type="checkbox" id="benefit"><span><span data-i="ben"></span><small data-i="benS"></small></span></label>
+    </form>
+
+    <aside class="slip" aria-live="polite">
+      <div class="hd"><b data-i="slipH"></b><span class="plate"><span class="reg" id="p-reg">01</span><span class="num" id="p-num">A 777 AA</span><span class="flag"><i></i><i></i><i></i></span></span></div>
+      <div class="price"><div class="lbl" id="p-lbl"></div><div class="val"><span id="p-val">0</span><small data-i="cur"></small></div><div class="old" id="p-old"></div></div>
+      <div class="rows" id="rows"></div>
+      <p class="note" id="p-note"></p>
+      <div class="actions"><button class="btn" type="button" id="copy" data-i="copy"></button><button class="btn ghost" type="button" id="reset" data-i="reset"></button></div>
+    </aside>
+  </div>
+</section>
+
+<!-- Reklama joyi 1 -->
+
+<section class="band rv" id="cover">
+  <div class="wrap two">
+    <div><h2 class="sec" data-i="covH"></h2><p class="lead" data-i="covL"></p></div>
+    <div class="cover">
+      <div class="cv"><span data-i="cov1"></span><b>52 <span data-i="mln"></span></b><div class="bar"><i data-w="65"></i></div></div>
+      <div class="cv"><span data-i="cov2"></span><b>28 <span data-i="mln"></span></b><div class="bar"><i class="y" data-w="35"></i></div></div>
+      <div class="cv"><span data-i="cov3"></span><b>80 <span data-i="mln"></span></b><div class="bar"><i data-w="100" style="opacity:.4"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt rv" id="tariffs">
+  <div class="wrap">
+    <h2 class="sec" data-i="tabH"></h2>
+    <p class="lead" data-i="tabL"></p>
+    <div class="scroll"><table><thead><tr><th data-i="th0"></th><th class="n" data-i="th1"></th><th class="n" data-i="th2"></th><th class="n" data-i="th3"></th><th class="n" data-i="th4"></th></tr></thead><tbody id="tbl"></tbody></table></div>
+    <p class="small" data-i="tabF"></p>
+  </div>
+</section>
+
+<section class="band rv" id="companies">
+  <div class="wrap">
+    <h2 class="sec" data-i="coH"></h2>
+    <p class="lead" data-i="coL"></p>
+    <div class="cos" id="cos"></div>
+    <p class="small"><span data-i="coF"></span> <a href="https://napp.uz" rel="noopener">napp.uz</a></p>
+  </div>
+</section>
+
+<!-- Reklama joyi 2 -->
+
+<section class="band rv" id="faq">
+  <div class="wrap two">
+    <div><h2 class="sec" data-i="faqH"></h2><p class="lead" data-i="faqL"></p></div>
+    <div id="faqs"></div>
+  </div>
+</section>
+</main>
+
+<div class="mbar" id="mbar"><span data-i="slipH"></span><b id="m-val"></b></div>
+
+<footer class="band">
+  <div class="wrap">
+    <p><b data-i="fWarn"></b> <span data-i="fNote"></span></p>
+    <p><span data-i="fSrc"></span> <a href="https://lex.uz/mact/1366341" rel="noopener">lex.uz</a> · <a href="https://kun.uz/ru/news/2025/07/25/s-1-yanvarya-2026-goda-v-uzbekistane-izmenyatsya-pravila-i-tarify-osago" rel="noopener">Kun.uz</a> · <a href="https://napp.uz" rel="noopener">NAPP</a></p>
+    <p><a href="/about.html" data-i="fAbout"></a> · <a href="/privacy.html" data-i="fPriv"></a> · <a href="mailto:javokhirdom@gmail.com">javokhirdom@gmail.com</a></p>
+    <p class="small" style="color:#8fa1ad">© 2026 OSAGO</p>
+  </div>
+</footer>
+
+<script>
+{
+const I={
+uz:{brand:'OSAGO kalkulyator',title:'OSAGO kalkulyatori 2026',sub:'Majburiy avtosug‘urta polisi narxini rasmiy tariflar bo‘yicha hisoblang. Narx davlat tomonidan belgilanadi va barcha sug‘urta kompaniyalarida bir xil.',chip1:'Qoplama',mln:'mln so‘m',chip2:'Rasmiy tariflar 2026',chip3:'Bepul, ro‘yxatdan o‘tmasdan',formH:'Ma’lumotlarni tanlang',lgType:'Transport turi',lgReg:'Hudud (ro‘yxatdan o‘tgan joy)',lgDrv:'Haydovchilar',lgPer:'Muddat',lgAcc:'Oxirgi 12 oyda sizning aybingiz bilan YTH',ben:'50% imtiyoz bor',benS:'Pensionerlar, nogironligi bo‘lgan shaxslar, urush qatnashchilari va boshqa toifalar. Faqat bitta transport vositasiga.',slipH:'Polis narxi',cur:'so‘m',copy:'Natijani nusxalash',copied:'Nusxalandi',copyFail:'Nusxalab bo‘lmadi',reset:'Tozalash',drivers:'haydovchilar',noBen:'Imtiyozsiz:',capN:'Qonun bo‘yicha narx bazaviy narxning 5 baravaridan ({c} so‘m) oshmaydi, shu chegara qo‘llandi.',okN:'Sug‘urta summasi 80 mln so‘m. Narx barcha litsenziyali kompaniyalarda bir xil.',rBase:'Bazaviy narx',rReg:'Hudud',rDrv:'Haydovchilar',rAcc:'Avariyalar tarixi',rPer:'Muddat',rBen:'Imtiyoz',rBenS:'50% chegirma',covH:'Polis 80 mln so‘mgacha zararni qoplaydi',covL:'2026-yil 1-yanvardan sug‘urta summasi 40 mln so‘mdan 80 mln so‘mga oshirildi. OSAGO siz zarar yetkazgan boshqa odamning mashinasi va sog‘lig‘ini qoplaydi. O‘z mashinangiz uchun KASKO kerak.',cov1:'Hayot va sog‘liqqa zarar (65%)',cov2:'Mol-mulkka zarar (35%)',cov3:'Jami sug‘urta summasi',tabH:'12 oylik polis narxlari',tabL:'Avariyasiz haydovchi uchun, imtiyozsiz. Tanlangan transport turi ajratib ko‘rsatiladi.',th0:'Transport turi',th1:'Toshkent, cheklangan',th2:'Viloyatlar, cheklangan',th3:'Toshkent, cheklanmagan',th4:'Viloyatlar, cheklanmagan',tabF:'Chet elda ro‘yxatdan o‘tgan transport uchun hudud koeffitsiyenti 2,0 (yengil avtomobil, 12 oy: 320 000 so‘m).',coH:'Polisni qayerdan olish mumkin',coL:'Narx hamma joyda bir xil, farq xizmatda: to‘lov tezligi, filiallar soni, onlayn rasmiylashtirish. Yirik litsenziyali kompaniyalar alifbo tartibida. Bu reyting yoki reklama emas.',coF:'Litsenziya va NAPP xizmat sifati reytingini tekshiring (ma’lumotlar 2026-yil noyabr holatiga):',noSite:'Rasmiy sayt: napp.uz reyestrida',faqH:'Ko‘p beriladigan savollar',faqL:'Formula: sug‘urta summasi × bazaviy stavka × hudud × haydovchilar × avariyalar × muddat. Yakuniy narx bazaviy narxning 5 baravaridan oshmaydi.',fWarn:'Diqqat:',fNote:'kalkulyator ma’lumot uchun. Yakuniy narxni polis rasmiylashtirishda sug‘urta kompaniyasi hisoblaydi.',fSrc:'Manbalar: OSAGO nizomi, 5-ilova —',fAbout:'Biz haqimizda',fPriv:'Maxfiylik siyosati',
+faq:[['Nega narx hamma kompaniyada bir xil?','Tariflar Vazirlar Mahkamasining 2025-yil 23-iyuldagi 458-son qarori bilan tasdiqlangan nizom asosida belgilanadi. Kompaniya narxni o‘zgartira olmaydi.'],['Cheklangan va cheklanmagan polis farqi nima?','Cheklangan polisga aniq haydovchilar yoziladi. Cheklanmaganda istalgan haydovchi boshqarishi mumkin, narx 2 baravar. Egasi va yaqin qarindoshlari polisga yozilmaydi, lekin sug‘urtalangan hisoblanadi.'],['Avariya bo‘lsa narx qancha oshadi?','Oxirgi 12 oyda bitta sug‘urta hodisasi bo‘lsa ×1,3, ikkita bo‘lsa ×2, uch va undan ko‘p bo‘lsa ×3.'],['6 oylik yoki qisqa muddatli polis bormi?','Mavsumiy foydalanish uchun 6 oylik polis 12 oylik narxning 70% i. Ro‘yxatdan o‘tgan joyga yetkazish uchun 20 kungacha polis 20%. Chet el transporti uchun 15 kun (20%), 2 oy (40%) va 12 oy.'],['Kimlar 50% chegirma oladi?','Pensionerlar, nogironligi bo‘lgan shaxslar, Ikkinchi jahon urushi qatnashchilari va faxriylari, Chernobil AES halokati oqibatlarini bartaraf etish qatnashchilari va ayrim harbiy xizmatchilar. Faqat bitta transport vositasiga.']]},
+ru:{brand:'Калькулятор ОСАГО',title:'Калькулятор ОСАГО 2026',sub:'Рассчитайте стоимость полиса ОСАГО по официальным тарифам. Цену устанавливает государство, поэтому она одинакова во всех страховых компаниях.',chip1:'Покрытие',mln:'млн сум',chip2:'Официальные тарифы 2026',chip3:'Бесплатно, без регистрации',formH:'Выберите параметры',lgType:'Тип транспорта',lgReg:'Регион регистрации',lgDrv:'Водители',lgPer:'Срок',lgAcc:'ДТП по вашей вине за последние 12 месяцев',ben:'Есть льгота 50%',benS:'Пенсионеры, лица с инвалидностью, участники войны и другие категории. Только на одно транспортное средство.',slipH:'Стоимость полиса',cur:'сум',copy:'Скопировать результат',copied:'Скопировано',copyFail:'Не удалось скопировать',reset:'Сбросить',drivers:'водители',noBen:'Без льготы:',capN:'По закону премия не может превышать 5 базовых ставок ({c} сум), применён этот предел.',okN:'Страховая сумма 80 млн сум. Цена одинакова во всех лицензированных компаниях.',rBase:'Базовая стоимость',rReg:'Регион',rDrv:'Водители',rAcc:'История ДТП',rPer:'Срок',rBen:'Льгота',rBenS:'скидка 50%',covH:'Полис покрывает ущерб до 80 млн сум',covL:'С 1 января 2026 года страховая сумма выросла с 40 до 80 млн сум. ОСАГО покрывает ущерб, причинённый вами другим людям и их машинам. Для своей машины нужно КАСКО.',cov1:'Вред жизни и здоровью (65%)',cov2:'Ущерб имуществу (35%)',cov3:'Общая страховая сумма',tabH:'Стоимость полиса на 12 месяцев',tabL:'Для водителя без ДТП, без льгот. Выбранный тип транспорта выделен.',th0:'Тип транспорта',th1:'Ташкент, огранич.',th2:'Регионы, огранич.',th3:'Ташкент, без огранич.',th4:'Регионы, без огранич.',tabF:'Для транспорта, зарегистрированного за рубежом, коэффициент 2,0 (легковой, 12 месяцев: 320 000 сум).',coH:'Где оформить полис',coL:'Цена везде одинакова, отличается сервис: скорость выплат, число офисов, онлайн-оформление. Крупные лицензированные компании по алфавиту. Это не рейтинг и не реклама.',coF:'Проверьте лицензию и рейтинг качества услуг НАПП (данные на ноябрь 2026):',noSite:'Официальный сайт: в реестре napp.uz',faqH:'Частые вопросы',faqL:'Формула: страховая сумма × базовая ставка × регион × водители × ДТП × срок. Итоговая премия не превышает 5 базовых ставок.',fWarn:'Внимание:',fNote:'калькулятор носит справочный характер. Окончательную цену рассчитывает страховая компания при оформлении.',fSrc:'Источники: Положение об ОСАГО, приложение 5 —',fAbout:'О проекте',fPriv:'Политика конфиденциальности',
+faq:[['Почему цена одинакова во всех компаниях?','Тарифы установлены Положением, утверждённым постановлением Кабмина № 458 от 23 июля 2025 года. Компания не может менять цену.'],['Чем отличается ограниченный полис от неограниченного?','В ограниченный полис вписываются конкретные водители. В неограниченном управлять может любой, цена вдвое выше. Владелец и близкие родственники не вписываются, но считаются застрахованными.'],['Насколько дорожает полис после ДТП?','Один страховой случай за 12 месяцев: ×1,3, два: ×2, три и более: ×3.'],['Есть ли полис на 6 месяцев или короткий срок?','Сезонный полис на 6 месяцев стоит 70% годового. На перегон к месту регистрации до 20 дней: 20%. Для иностранного транспорта: 15 дней (20%), 2 месяца (40%) и 12 месяцев.'],['Кому положена скидка 50%?','Пенсионерам, лицам с инвалидностью, участникам и ветеранам Второй мировой войны, ликвидаторам аварии на ЧАЭС и отдельным военнослужащим. Только на одно транспортное средство.']]},
+en:{brand:'OSAGO calculator',title:'OSAGO calculator 2026',sub:'Work out the price of a compulsory motor insurance (OSAGO) policy in Uzbekistan using the official tariffs. The state sets the price, so it is the same at every insurer.',chip1:'Coverage',mln:'mln UZS',chip2:'Official 2026 tariffs',chip3:'Free, no sign-up',formH:'Choose your details',lgType:'Vehicle type',lgReg:'Region of registration',lgDrv:'Drivers',lgPer:'Term',lgAcc:'At-fault accidents in the last 12 months',ben:'I have a 50% benefit',benS:'Pensioners, people with disabilities, war participants and other groups. One vehicle only.',slipH:'Policy price',cur:'UZS',copy:'Copy result',copied:'Copied',copyFail:'Could not copy',reset:'Reset',drivers:'drivers',noBen:'Without benefit:',capN:'By law the premium cannot exceed 5× the base rate ({c} UZS); that cap was applied.',okN:'Sum insured 80 mln UZS. The price is the same at all licensed insurers.',rBase:'Base price',rReg:'Region',rDrv:'Drivers',rAcc:'Accident history',rPer:'Term',rBen:'Benefit',rBenS:'50% discount',covH:'A policy covers damage up to 80 mln UZS',covL:'From 1 January 2026 the sum insured doubled from 40 to 80 mln UZS. OSAGO pays for damage you cause to other people and their vehicles. Your own car needs KASKO.',cov1:'Life and health (65%)',cov2:'Property damage (35%)',cov3:'Total sum insured',tabH:'12-month policy prices',tabL:'For a driver with no accidents and no benefit. Your chosen vehicle type is highlighted.',th0:'Vehicle type',th1:'Tashkent, named',th2:'Regions, named',th3:'Tashkent, unlimited',th4:'Regions, unlimited',tabF:'Vehicles registered abroad use a coefficient of 2.0 (passenger car, 12 months: 320,000 UZS).',coH:'Where to buy a policy',coL:'The price is the same everywhere; service differs: claim speed, branch network, online issuing. Large licensed insurers in alphabetical order. This is not a ranking or an ad.',coF:'Check the licence and NAPP service-quality rating (data as of November 2026):',noSite:'Official site: see the napp.uz register',faqH:'Frequently asked questions',faqL:'Formula: sum insured × base rate × region × drivers × accidents × term. The final premium never exceeds 5× the base rate.',fWarn:'Note:',fNote:'this calculator is for information. The insurer calculates the final price when issuing the policy.',fSrc:'Sources: OSAGO Regulation, Annex 5 —',fAbout:'About',fPriv:'Privacy policy',
+faq:[['Why is the price the same at every insurer?','Tariffs are set by the Regulation approved by Cabinet of Ministers Resolution No. 458 of 23 July 2025. Insurers cannot change them.'],['What is the difference between named and unlimited drivers?','A named-driver policy lists specific drivers. With unlimited drivers anyone may drive, at twice the price. The owner and close relatives are not listed but are covered.'],['How much does an accident raise the price?','One claim in the last 12 months: ×1.3; two: ×2; three or more: ×3.'],['Is there a 6-month or short-term policy?','A seasonal 6-month policy costs 70% of the annual price. A policy of up to 20 days to drive the vehicle to its place of registration costs 20%. Foreign vehicles: 15 days (20%), 2 months (40%) or 12 months.'],['Who gets the 50% discount?','Pensioners, people with disabilities, WWII participants and veterans, Chernobyl clean-up participants and some military personnel. One vehicle only.']]}
+};
+const S=80000000;
+const ICO={car:'<svg class="ic" viewBox="0 0 34 22"><path d="M2 14q0-4 5-5l5-4h10q4 0 6 4 4 1 4 5v3H2z" fill="currentColor"/><circle cx="9" cy="17" r="3.5" fill="var(--card)" stroke="currentColor" stroke-width="2"/><circle cx="25" cy="17" r="3.5" fill="var(--card)" stroke="currentColor" stroke-width="2"/></svg>',truck:'<svg class="ic" viewBox="0 0 34 22"><rect x="1" y="3" width="20" height="13" rx="1" fill="currentColor"/><path d="M22 7h6l4 5v4H22z" fill="currentColor"/><circle cx="7" cy="17" r="3.5" fill="var(--card)" stroke="currentColor" stroke-width="2"/><circle cx="27" cy="17" r="3.5" fill="var(--card)" stroke="currentColor" stroke-width="2"/></svg>',bus:'<svg class="ic" viewBox="0 0 34 22"><rect x="1" y="2" width="32" height="15" rx="3" fill="currentColor"/><path d="M4 5h5v5H4zm8 0h5v5h-5zm8 0h5v5h-5z" fill="var(--card)"/><circle cx="8" cy="18" r="3" fill="var(--card)" stroke="currentColor" stroke-width="2"/><circle cx="26" cy="18" r="3" fill="var(--card)" stroke="currentColor" stroke-width="2"/></svg>',moto:'<svg class="ic" viewBox="0 0 34 22"><circle cx="7" cy="16" r="4.5" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="27" cy="16" r="4.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M7 16l6-7h9l5 7M22 9l3-5h3" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg>'};
+const TYPES=[{id:'car',tb:.002,t:{uz:'Yengil avtomobil',ru:'Легковой автомобиль',en:'Passenger car'}},{id:'truck',tb:.0035,t:{uz:'Yuk avtomobili',ru:'Грузовой автомобиль',en:'Truck'}},{id:'bus',tb:.004,t:{uz:'Avtobus, mikroavtobus',ru:'Автобус, микроавтобус',en:'Bus, minibus'}},{id:'moto',tb:.00075,t:{uz:'Mototsikl, traktor',ru:'Мотоцикл, трактор',en:'Motorcycle, tractor'},s:{uz:'tramvay, maxsus texnika',ru:'трамвай, спецтехника',en:'tram, special machinery'}}];
+const REGS=[{id:'tash',k:1.2,code:'01',t:{uz:'Toshkent sh. va viloyati',ru:'Ташкент и Ташкентская обл.',en:'Tashkent city & region'}},{id:'other',k:1,code:'40',t:{uz:'Boshqa viloyatlar',ru:'Другие регионы',en:'Other regions'}},{id:'foreign',k:2,code:'KZ',t:{uz:'Chet elda ro‘yxatdan o‘tgan',ru:'Зарегистрирован за рубежом',en:'Registered abroad'}}];
+const DRV=[{id:'lim',k:1,t:{uz:'Cheklangan',ru:'Ограниченный',en:'Named drivers'},s:{uz:'aniq haydovchilar',ru:'вписанные водители',en:'listed drivers only'}},{id:'unl',k:2,t:{uz:'Cheklanmagan',ru:'Без ограничений',en:'Unlimited'},s:{uz:'istalgan haydovchi',ru:'любой водитель',en:'anyone can drive'}}];
+const PER_UZ=[{id:'12',k:1,t:{uz:'12 oy',ru:'12 месяцев',en:'12 months'}},{id:'6',k:.7,t:{uz:'6 oy',ru:'6 месяцев',en:'6 months'},s:{uz:'mavsumiy',ru:'сезонный',en:'seasonal'}},{id:'20d',k:.2,t:{uz:'20 kungacha',ru:'До 20 дней',en:'Up to 20 days'},s:{uz:'ro‘yxat joyiga yetkazish',ru:'перегон к месту регистрации',en:'drive to registration place'}}];
+const PER_FX=[{id:'12',k:1,t:{uz:'12 oy',ru:'12 месяцев',en:'12 months'}},{id:'2m',k:.4,t:{uz:'2 oy',ru:'2 месяца',en:'2 months'}},{id:'15d',k:.2,t:{uz:'15 kungacha',ru:'До 15 дней',en:'Up to 15 days'}}];
+const ACC=[{id:'0',k:1,t:{uz:'Bo‘lmagan',ru:'Не было',en:'None'}},{id:'1',k:1.3,t:{uz:'1 marta',ru:'1 раз',en:'Once'}},{id:'2',k:2,t:{uz:'2 marta',ru:'2 раза',en:'Twice'}},{id:'3',k:3,t:{uz:'3 va undan ko‘p',ru:'3 и более',en:'3 or more'}}];
+const COS=[
+ {n:'Alfa Invest Sug‘urta',u:'https://alfainvest.uz',w:'alfainvest.uz',d:{uz:'NAPP ma’lumotiga ko‘ra 2025-yilda sug‘urta yig‘imlarini ikki baravardan ko‘proq oshirgan.',ru:'По данным НАПП, в 2025 году более чем удвоила страховые сборы.',en:'More than doubled its premiums in 2025, according to NAPP data.'}},
+ {n:'APEX Insurance',u:'',w:'',d:{uz:'NAPP’ning 2025-yil IV chorak hisobotida sug‘urta yig‘imlari bo‘yicha birinchi o‘rinda.',ru:'Первое место по страховым сборам в отчёте НАПП за IV квартал 2025 года.',en:'First by premiums in NAPP’s Q4 2025 market report.'}},
+ {n:'Euroasia Insurance',u:'https://eai.uz',w:'eai.uz',d:{uz:'NAPP xizmat sifati reytingida AAA, 105 ball, «Yuqori» toifada 5-o‘rin. Call-markaz: 1147.',ru:'Рейтинг качества услуг НАПП: AAA, 105 баллов, 5-е место в категории «Высокий». Колл-центр: 1147.',en:'NAPP service-quality rating: AAA, 105 points, 5th in the “High” tier. Call centre: 1147.'}},
+ {n:'Gross Sug‘urta',u:'https://gross.uz',w:'gross.uz',d:{uz:'Umumiy sug‘urta bo‘yicha NAPP bozor hisobotlarida yetakchilar qatorida.',ru:'Среди лидеров рынка общего страхования в отчётах НАПП.',en:'Among the general-insurance leaders in NAPP market reports.'}},
+ {n:'O‘zagrosug‘urta',u:'https://agros.uz',w:'agros.uz',d:{uz:'Respublikaning barcha tuman va shaharlarida 191 ta sug‘urta markazi.',ru:'191 страховой центр во всех районах и городах страны.',en:'191 insurance centres across every district and city.'}},
+ {n:'SQB Insurance',u:'https://sqbinsurance.uz',w:'sqbinsurance.uz',d:{uz:'Xalqaro «BB-» reytingiga ega.',ru:'Имеет международный рейтинг «BB-».',en:'Holds an international “BB-” rating.'}}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,st.lang==='en'?',':' ');
+const kf=k=>st.lang==='en'?String(k):String(k).replace('.',',');
+const $=id=>document.getElementById(id);
+const def={type:'car',reg:'tash',drv:'lim',per:'12',acc:'0',benefit:false};
+let st={...def,lang:'uz',theme:''};
+try{const v=JSON.parse(localStorage.getItem('osago-calc')||'null');if(v)st={...st,...v}}catch(e){}
+const L=()=>I[st.lang];
+const tr=o=>o[st.lang];
+const save=()=>{try{localStorage.setItem('osago-calc',JSON.stringify(st))}catch(e){}};
+const root=document.documentElement;
+const isDark=()=>st.theme?st.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const SUN='<circle cx="12" cy="12" r="5" fill="#ffc61a"/><g stroke="#ffc61a" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.5 4.5l2 2M17.5 17.5l2 2M4.5 19.5l2-2M17.5 6.5l2-2"/></g>';
+const MOON='<path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z" fill="#fff"/>';
+const applyTheme=()=>{const d=isDark();root.dataset.theme=d?'dark':'light';$('th-ic').innerHTML=d?SUN:MOON;$('sun').style.opacity=d?0:1;$('moon').style.opacity=d?1:0;$('stars').style.opacity=d?1:0};
+{let s=7,h='';for(let i=0;i<60;i++){s=s*16807%2147483647;const x=s%1200;s=s*16807%2147483647;const y=s%120;h+=`<circle cx="${x}" cy="${y}" r="${(s%3)/2+.6}"/>`}$('stars').innerHTML=h;
+ let c='',x=0;s=11;while(x<1200){s=s*16807%2147483647;const w=30+s%50;s=s*16807%2147483647;const hh=30+s%60;c+=`<rect x="${x}" y="${168-hh}" width="${w}" height="${hh}"/>`;x+=w+6+s%20}$('city').innerHTML=c}
+const seg=(el,name,arr)=>{$(el).innerHTML=arr.map(o=>`<label><input type="radio" name="${name}" id="${name}-${o.id}" value="${o.id}">${name==='type'?ICO[o.id]:''}<span>${esc(tr(o.t))}${o.s?`<small>${esc(tr(o.s))}</small>`:''}</span></label>`).join('')};
+const pers=()=>st.reg==='foreign'?PER_FX:PER_UZ;
+let shown=0,raf=0;
+const count=to=>{cancelAnimationFrame(raf);const from=shown,t0=performance.now(),D=matchMedia('(prefers-reduced-motion: reduce)').matches?0:550;const step=t=>{const p=D?1:Math.min(1,(t-t0)/D),e=1-(1-p)**3;shown=from+(to-from)*e;$('p-val').textContent=fmt(shown);if(p<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+const showVeh=()=>{document.querySelectorAll('.veh').forEach(g=>g.classList.toggle('off',g.dataset.v!==st.type))};
+const hop=()=>{const g=$('vehs');g.classList.remove('hop');void g.getBBox();g.classList.add('hop')};
+const texts=()=>{
+ root.lang=st.lang;
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=L()[e.dataset.i];if(typeof v==='string')e.textContent=v});
+ document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===st.lang));
+ $('faqs').innerHTML=L().faq.map((q,i)=>`<details${i?'':' open'}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
+ $('cos').innerHTML=COS.map(c=>`<div class="co"><h3>${esc(c.n)}</h3><p>${esc(tr(c.d))}</p><div class="src">${c.u?`<a href="${esc(c.u)}" rel="noopener">${esc(c.w)}</a>`:esc(L().noSite)}</div></div>`).join('');
+};
+const table=()=>{$('tbl').innerHTML=TYPES.map(t=>{const b=S*t.tb;return `<tr class="${t.id===st.type?'cur':''}"><td>${esc(tr(t.t))}</td><td class="n">${fmt(b*1.2)}</td><td class="n">${fmt(b)}</td><td class="n">${fmt(b*2.4)}</td><td class="n">${fmt(b*2)}</td></tr>`}).join('')};
+const draw=()=>{
+ texts();
+ seg('g-type','type',TYPES);seg('g-reg','reg',REGS);seg('g-drv','drv',DRV);seg('g-per','per',pers());seg('g-acc','acc',ACC);
+ if(!pers().some(p=>p.id===st.per))st.per='12';
+ for(const k of ['type','reg','drv','per','acc']){const i=$(k+'-'+st[k]);if(i)i.checked=true}
+ const b=$('benefit');b.disabled=st.reg==='foreign';b.checked=st.benefit&&!b.disabled;
+ calc();
+};
+const calc=()=>{
+ const T=TYPES.find(x=>x.id===st.type),R=REGS.find(x=>x.id===st.reg),D=DRV.find(x=>x.id===st.drv),P=pers().find(x=>x.id===st.per),A=ACC.find(x=>x.id===st.acc),l=L();
+ const base=S*T.tb,raw=base*R.k*D.k*A.k*P.k,cap=base*5,capped=raw>cap,pre=Math.min(raw,cap),ben=st.benefit&&st.reg!=='foreign',fin=ben?pre/2:pre;
+ const rows=[
+  {k:l.rBase,s:`80 ${l.mln} × ${kf(+(T.tb*100).toFixed(3))}% · ${tr(T.t)}`,v:`${fmt(base)} ${l.cur}`,w:100},
+  {k:l.rReg,s:tr(R.t),v:'× '+kf(R.k),x:R.k},
+  {k:l.rDrv,s:tr(D.t),v:'× '+kf(D.k),x:D.k},
+  {k:l.rAcc,s:tr(A.t),v:'× '+kf(A.k),x:A.k},
+  {k:l.rPer,s:tr(P.t),v:'× '+kf(P.k),x:P.k}];
+ if(ben)rows.push({k:l.rBen,s:l.rBenS,v:'× '+kf(.5),x:.5});
+ $('rows').innerHTML=rows.map(r=>`<div class="row${r.x>1?' hi':''}"><div class="k">${esc(r.k)}<small>${esc(r.s)}</small></div><div class="v">${esc(r.v)}</div><div class="bar"><i data-w="${r.w||Math.min(100,r.x/3*100)}"></i></div></div>`).join('');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$('rows').querySelectorAll('i').forEach(i=>i.style.width=i.dataset.w+'%')));
+ count(fin);
+ $('m-val').textContent=`${fmt(fin)} ${l.cur}`;
+ $('p-lbl').textContent=`${tr(P.t)} · ${tr(D.t)}`;
+ $('p-old').innerHTML=ben?`${esc(l.noBen)} <s>${fmt(pre)} ${esc(l.cur)}</s>`:'';
+ const n=$('p-note');n.className='note'+(capped?' cap':'');n.textContent=capped?l.capN.replace('{c}',fmt(cap)):l.okN;
+ $('p-reg').textContent=R.code;
+ $('p-num').textContent=st.reg==='foreign'?'123 ABC':(st.type==='truck'?'777 AAA':'A 777 AA');
+ showVeh();table();
+ window._res=`OSAGO 2026: ${tr(T.t)}, ${tr(R.t)}, ${tr(D.t)}, ${tr(P.t)} — ${fmt(fin)} ${l.cur}`;
+ save();
+};
+$('f').addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id==='benefit')st.benefit=t.checked;
+ else if(t.name){st[t.name]=t.value;if(t.name==='type')hop();if(t.name==='reg'){draw();return}}
+ calc();
+});
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{st.lang=b.dataset.l;draw()}));
+$('theme').addEventListener('click',()=>{st.theme=isDark()?'light':'dark';applyTheme();save()});
+$('reset').addEventListener('click',()=>{st={...st,...def};hop();draw()});
+$('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(window._res);b.textContent=L().copied}catch(err){b.textContent=L().copyFail}setTimeout(()=>b.textContent=L().copy,1600)});
+const mbar=$('mbar');
+const io=new IntersectionObserver(es=>{for(const x of es)mbar.classList.toggle('on',!x.isIntersecting)},{threshold:0});
+io.observe(document.querySelector('.slip'));
+const rvo=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){x.target.classList.add('in');x.target.querySelectorAll('.cover i').forEach(i=>i.style.width=i.dataset.w+'%');rvo.unobserve(x.target)}},{threshold:.15});
+document.querySelectorAll('.rv').forEach(s=>rvo.observe(s));
+applyTheme();
+draw();
+}
+</script>
+</body>
+</html>
